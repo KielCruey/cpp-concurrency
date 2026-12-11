@@ -1,8 +1,10 @@
-\documentclass[twocolumn]{article}
+\documentclass[twocolumn, 11pt]{article}
 
-\usepackage{hyperref} % references to other parts of the paper if clicked
+% references to other parts of the paper if clicked
+\usepackage{hyperref} 
 
-\usepackage{listings} % putting code in paper
+% putting code in paper
+\usepackage{listings} 
 \renewcommand\lstlistingname{Source Code}
 \renewcommand\lstlistlistingname{Source Code}
 
@@ -60,33 +62,105 @@
 \usepackage{adjustbox} % adjusting pictures
 \graphicspath{ {pictures/} }
 
+% ============= Title =============
+\title{C++ Concurrency}
+\author{Kiel Cruey}
+\date{}
+
 \begin{document}
+\maketitle
 
 % ============= Mutex =============
 \section{Mutex (\underline{Mut}ual \underline{Ex}clusion)}
 
-\underline{Definition}: class is a synchronization primitive that can be used to protect shared data from being simultaneously accessed by multiple threads.
+\section*{Definition}
+Mutex is a synchronization primitive that can be used to protect shared data from being simultaneously accessed by multiple threads.
 
-\bigbreak \noindent \underline{Libraries Required}: $<$mutex$>$
+\section*{Description}
+To understand mutexes, a section of code (via thread or process) contains \textbf{critical section} via shared resource, a lock must protect that data to prevent other threads or processes effecting the data.
+A lock is a mechanism to help make sure atomic to complete its operation.
+Once it's complete, the lock will be released and let other resources access the new data.
 
+See \textbf{Figure \ref{fig:sequential-vs-atomic-execution}}.
+Without a mutex locking the atomic operations, the data can be in a partial state which is undesirable.
+If a lock isn't used, then another resource might use out-of-date data causing data discrepancy and, ultimately, an inaccuracy.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{sequential-vs-atomic-execution.png}
+    \caption{sequential vs atomic execution}
+    \label{fig:sequential-vs-atomic-execution}
+\end{figure}
+
+\section*{Libraries}
+\underline{Libraries Required}: $<$mutex$>$
+
+\section*{Important Functions}
 \subsection{Lock}
+\begin{lstlisting} [language = C++, caption = {lock Headers}]
+void lock();
+\end{lstlisting}
+
+Lock function \textbf{locks} the mutex.
+If the mutex is already locked, locking it again may cause a deadlock.
+
+Using the lock function is called \textbf{manually} locking a mutex. 
+There are other ways to lock/unlock a mutex that promotes safety.
 
 \subsection{Try Lock}
+\begin{lstlisting} [language = C++, caption = {try\_lock Headers}]
+void try_lock();
+\end{lstlisting}
+
+Try lock function returns if it's possible to lock a mutex.
+Try lock may spuriously fail, which it may give a "false" return value when it should be "true".
 
 \subsection{Unlock}
+\begin{lstlisting} [language = C++, caption = {unlock Headers}]
+void unlock();
+\end{lstlisting}
+
+Unlocks the mutex, but it must be locked before unlocking or it give an undefined behavior (program crashes).
 
 % ============= Lock Guard(s) =============
 \section{Lock Guard(s)}
-\underline{Definition}: mutex wrapper that provides a convenient RAII-style mechanism for owning a mutex for the duration of a scoped block.
+\section*{Definition}
+Lock Guards are mutex wrappers that provides a convenient RAII-style mechanism for owning a mutex for the duration of a scoped block.
+In other words, it's an object to ``owns" a given mutex and controls its locking and unlocking actions in a program safe fashion.
 
-\bigbreak \noindent \underline{Libraries Required}: $<$mutex$>$
+Lock guards can't be copied.
 
-\noindent Different types of lock guards:
+\section*{Libraries}
+\underline{Libraries Required}: $<$mutex$>$
+
+\section*{Types of Lock Guards}
+\bigbreak \noindent Different types of lock guards:
 \begin{enumerate}
     \item lock guard
+\begin{lstlisting} [language = C++, caption = {lock\_guard Headers}]
+template< class Mutex >
+class lock_guard;
+\end{lstlisting}
+
     \item scoped lock
-    \item unique lock
-    \item shared lock
+\begin{lstlisting} [language = C++, caption = {scoped\_guard Headers}]
+template< class... MutexTypes >
+class scoped_lock;
+\end{lstlisting}
+
+    \item unique lock   
+\begin{lstlisting} [language = C++, caption = {unique\_guard Headers}]
+template< class Mutex >
+class unique_lock;
+\end{lstlisting}
+
+
+    \item shared lock 
+\begin{lstlisting} [language = C++, caption = {shared\_guard Headers}]
+template< class Mutex >
+class shared_lock;
+\end{lstlisting}
+
 \end{enumerate}
 
 % ============= Thread =============
