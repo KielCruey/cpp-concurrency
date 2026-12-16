@@ -122,12 +122,73 @@ void unlock();
 
 Unlocks the mutex, but it must be locked before unlocking or it give an undefined behavior (program crashes).
 
+\subsubsection{Different type of Mutexes}
+Mutexes Types:
+\begin{itemize}
+    \item mutex 
+    \item timed\_mutex
+    \item recursive\_mutex
+    \item recursive\_timed\_mutex
+    \item shared\_mutex
+    \item shared\_timed\_mutex
+\end{itemize}
+
+\subsubsection{Mutexes at a Glance}
+See \textbf{Figure \ref{fig:types-of-mutexes}}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{types-of-mutexes.PNG}
+    \caption{types of mutexes}
+    \label{fig:types-of-mutexes}
+\end{figure}
+
+\section*{Timed\_Mutex}
+It's a standard mutex, however it sets a \textbf{time limit} in which it will wait until it acquires a lock.   
+
+In order to facilitate that, some functions are added:
+\begin{itemize}
+    \item try\_lock\_for(duration)
+\begin{lstlisting} [language = C++, caption = {try\_lock\_for Headers}]
+template< class Rep, class Period >
+bool try_lock_for( const std::chrono::duration<Rep, Period>& timeout_duration );
+\end{lstlisting}
+    \item try\_lock\_until(time\_point)
+\begin{lstlisting} [language = C++, caption = {try\_lock\_until Headers}]
+template< class Clock, class Duration >
+bool try_lock_until( const std::chrono::time_point<Clock, Duration>& timeout_time );
+\end{lstlisting}
+\end{itemize}
+
+\section*{Recursive\_Mutex}
+Recursive mutex allows the same thread to lock the same mutex multiple times without causing a deadlock.
+
+\section*{Recursive\_Timed\_Mutex}
+Just like timed\_mutex and recursive\_mutex, recursive\_timed\_mutex had both properties.
+Refer to timed\_mutex functions, since those functions are contained in recursive\_timed\_mutex class.
+
+\section*{Shared\_Mutex (Reader-Writer Mutex)}
+Shared Mutexes are performance based mutexes that focus on reading.
+They are allowed to skip in front of the mutex queue if multiple mutexes require action from the operating system.
+
+Standard mutuxes require threads to wait inline, however shared mutexes don't have this requirement.
+
+Shared mutexes can hold mult
+
+\section*{Shared\_Timed\_Mutex (Reader-Writer Mutex)}
+Refer to shared\_mutex and timed\_mutex.
+
 % ============= Lock Guard(s) =============
 \section{Lock Guard(s)}
 \section*{Definition}
-Lock Guards are mutex wrappers that provides a convenient RAII-style mechanism for owning a mutex for the duration of a scoped block.
+Lock Guards are mutex wrappers that provides a convenient RAII-style mechanism for owning a \textbf{mutex} for the duration of a scoped block.
 In other words, it's an object to ``owns" a given mutex and controls its locking and unlocking actions in a program safe fashion.
 
+Additionally, the lock guard helps with unlocking.
+When the lock guard gets out of scope, it automatically unlocks the mutex.
+It's a protection mechanism for preventing deadlocks for example.
+
+Lock guards also don't allow a nullptr to be assigned to it, therefore, they can help with checking for nulls.
 Lock guards can't be copied.
 
 \section*{Libraries}
