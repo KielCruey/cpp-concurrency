@@ -70,6 +70,18 @@
 \begin{document}
 \maketitle
 
+% ============= Concurrency =============
+\section{Basics of Concurrency}
+\subsection{What is Concurrency?}
+Concurrency is when two or more events occur at the same time.
+Multiple things can have at one, the order matters, and some tasks have to wait on shared resources. \cite{Shah}
+
+\subsection{What is Parallelism?}
+Parallelism occurs when running multiple calculations, instructions, or tasks at the exact same moment using multiple processing units.
+
+\subsection{Instructions}
+To understand concurrency properly, you have to understand CPU instructions.
+
 % ============= Mutex =============
 \section{Mutex (\underline{Mut}ual \underline{Ex}clusion)}
 
@@ -173,10 +185,11 @@ They are allowed to skip in front of the mutex queue if multiple mutexes require
 
 Standard mutuxes require threads to wait inline, however shared mutexes don't have this requirement.
 
-Shared mutexes can hold mult
+Shared mutexes does not guarantee strict FIFO queueing or lock priority.
 
 \section*{Shared\_Timed\_Mutex (Reader-Writer Mutex)}
 Refer to shared\_mutex and timed\_mutex.
+They have both properities.
 
 % ============= Lock Guard(s) =============
 \section{Lock Guard(s)}
@@ -190,6 +203,8 @@ It's a protection mechanism for preventing deadlocks for example.
 
 Lock guards also don't allow a nullptr to be assigned to it, therefore, they can help with checking for nulls.
 Lock guards can't be copied.
+
+Guard locks can be helpful when dealing with exception handling, since in will make the code more condense and allow the mutex to unlock when the lock guard in out of scope.
 
 \section*{Libraries}
 \underline{Libraries Required}: $<$mutex$>$
@@ -290,4 +305,14 @@ Your given \textbf{function} is deferred until the shared state of the returned 
 
 \bigbreak \noindent \underline{Libraries Required}: $<$condition\_variable$>$
 
+
+
+
+
+\begin{thebibliography}{}
+
+\bibitem{Shah}
+Mike Shah. (2021, November 10). The what and the why of concurrency |  Introduction to Concurrency in Cpp [Video]. YouTube. \url{https://www.youtube.com/watch?v=Fn0xBsmact4}
+
+\end{thebibliography}
 \end{document}
