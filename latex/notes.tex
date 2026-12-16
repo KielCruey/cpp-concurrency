@@ -74,13 +74,30 @@
 \section{Basics of Concurrency}
 \subsection{What is Concurrency?}
 Concurrency is when two or more events occur at the same time.
-Multiple things can occur at one, the order matters (the queue), and some tasks have to wait on shared resources. \cite{Shah}
+Multiple things can occur at once, the order matters (the queue), and some tasks have to wait on shared resources. \cite{Shah}
+When dealing with concurrency, resource management in paramount.
 
 \subsection{What is Parallelism?}
 Parallelism occurs when running multiple calculations, instructions, or tasks at the exact same moment using multiple processing units.
 
 \subsection{Instructions}
 To understand concurrency properly, you have to understand CPU instructions.
+
+\subsubsection{Processes}
+A process is an independent program with its own memory and resource space.
+
+\subsubsection{Threads}
+A Thread are small execution inside a process that shares memory and resource space.
+
+\subsubsection{Atomicity}
+Atomicity is an operation behaves as a single, indivisible unit—either it completes entirely or it doesn't happen at all, with no half-finished or intermediate states visible to anything else.
+
+% ============= RAII-Style Mechanism =============
+\section{RAII-Style Mechanism}
+Is a C++ programming idiom that helps manage lifecycles of a resource to the lifetime of the object.
+
+The implications of these means when creating a class, the \textbf{constructor} and \textbf{destructor} of an object manages the acquisitions and release of resources.
+This includes heap and dynamic memory.
 
 % ============= Mutex =============
 \section{Mutex (\underline{Mut}ual \underline{Ex}clusion)}
@@ -304,7 +321,6 @@ Your given \textbf{function} is deferred until the shared state of the returned 
 \underline{Definition}: a mechanism that allows one or more threads to be suspended (put to sleep) until another thread modifies a shared state and notifies them.
 
 \bigbreak \noindent \underline{Libraries Required}: $<$condition\_variable$>$
-
 
 
 
