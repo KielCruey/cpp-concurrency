@@ -289,7 +289,8 @@ class shared_lock;
 \subsubsection{Detach}
 
 % ============= JThread =============
-\section{JThread}
+\subsection{Different Type of Threads}
+\subsubsection{JThread}
 \underline{Definition}: a modern replacement for std::thread that represents a single thread of execution. The "j" stands for joining, which directly highlights its core purpose: it implements the RAII (Resource Acquisition Is Initialization) pattern for managing thread lifecycles.
 
 % ============= Process =============
@@ -351,12 +352,35 @@ You almost always want to use condition variables with mutexes.
 \subsection{Libraries Required}
 $<$condition\_variable$>$
 
+% ============= Concurrency Patterns =============
+\section{Semaphores}
+\subsection{Definition}
+A lightweight synchronization primitive that limits concurrent access to a shared resource to a specified number of threads. 
+
+\subsection{Libraries}
+$<$semaphore$>$
+
+\subsection{Different Types of Semaphores}
+
+\subsubsection{Counting Semaphore}
+
+\subsubsection{Binary Semaphore}
+
+% ============= Latch =============
+\section{Latch}
+Think of a latch as a starting gate, once all the concurrency primitives are completed with there execution, then the latch will trigger something else.
+
+\subsection{Definition}
+A primitive that acts as a single-use downward counter to block threads until a set number of events finish.
+
+\subsection{Libraries}
+$<$latch$>$
 
 % ============= Concurrency Patterns =============
 \section{Concurrency Patterns}
-\subsection{Double Checked Locking Pattern}
+\subsection{Double-Checked Locking Pattern}
 
-
+% ============= Bibliography =============
 \begin{thebibliography}{}
 
 \bibitem{Shah}
