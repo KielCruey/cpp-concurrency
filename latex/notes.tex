@@ -70,6 +70,7 @@
 \begin{document}
 \maketitle
 
+\tableofcontents
 % ============= Concurrency =============
 \section{Basics of Concurrency}
 \subsection{What is Concurrency?}
@@ -77,20 +78,33 @@ Concurrency is when two or more events occur at the same time.
 Multiple things can occur at once, the order matters (the queue), and some tasks have to wait on shared resources. \cite{Shah}
 When dealing with concurrency, resource management in paramount.
 
+Concurrency can be thought of as more of a software problem.
+
 \subsection{What is Parallelism?}
 Parallelism occurs when running multiple calculations, instructions, or tasks at the exact same moment using multiple processing units.
+
+Parallelism can be thought of as more of a hardware problem.
+If you have multiple CPUs, you have a capability for parallelism. \cite{O’Dwyer}
 
 \subsection{Instructions}
 To understand concurrency properly, you have to understand CPU instructions.
 
-\subsubsection{Processes}
+\subsection{Processes}
 A process is an independent program with its own memory and resource space.
 
-\subsubsection{Threads}
+\subsection{Threads}
 A Thread are small execution inside a process that shares memory and resource space.
 
-\subsubsection{Atomicity}
+When a thread's job is done and has nothing else to do, the verbage use is \underline{joinable}.
+You must call the .join() function before destorying it, and this will block or ``wait" any other thread's job. \cite{O’Dwyer}
+
+\subsection{Atomicity}
 Atomicity is an operation behaves as a single, indivisible unit—either it completes entirely or it doesn't happen at all, with no half-finished or intermediate states visible to anything else.
+
+\subsection{Race Conditions}
+When any shared state gets a written command, then locking and unlocking mechanisms are needed for protection.
+
+A read and a write are race conditions, but a read and a read isn't.
 
 % ============= RAII-Style Mechanism =============
 \section{RAII-Style Mechanism}
@@ -99,13 +113,19 @@ Is a C++ programming idiom that helps manage lifecycles of a resource to the lif
 The implications of these means when creating a class, the \textbf{constructor} and \textbf{destructor} of an object manages the acquisitions and release of resources.
 This includes heap and dynamic memory.
 
-% ============= Mutex =============
-\section{Mutex (\underline{Mut}ual \underline{Ex}clusion)}
+% ============= Lambdas =============
+\section{Lambdas}
+Lambdas are used a lot when creating threads, and a good refresher to help.
 
-\section*{Definition}
+% ============= Mutex =============
+\section{Mutex (\underline{Mut}ual \underline{Ex}clusion)} \label{sec:mutex}
+
+\subsection{Definition}
 Mutex is a synchronization primitive that can be used to protect shared data from being simultaneously accessed by multiple threads.
 
-\section*{Description}
+Note: unlocking mutexes should always occur inside a destructor.
+
+\subsection{Description}
 To understand mutexes, a section of code (via thread or process) contains \textbf{critical section} via shared resource, a lock must protect that data to prevent other threads or processes effecting the data.
 A lock is a mechanism to help make sure atomic to complete its operation.
 Once it's complete, the lock will be released and let other resources access the new data.
@@ -121,11 +141,11 @@ If a lock isn't used, then another resource might use out-of-date data causing d
     \label{fig:sequential-vs-atomic-execution}
 \end{figure}
 
-\section*{Libraries}
+\subsection{Libraries}
 \underline{Libraries Required}: $<$mutex$>$
 
-\section*{Important Functions}
-\subsection{Lock}
+\subsection{Important Functions}
+\subsubsection{Lock}
 \begin{lstlisting} [language = C++, caption = {lock Headers}]
 void lock();
 \end{lstlisting}
@@ -136,7 +156,7 @@ If the mutex is already locked, locking it again may cause a deadlock.
 Using the lock function is called \textbf{manually} locking a mutex. 
 There are other ways to lock/unlock a mutex that promotes safety.
 
-\subsection{Try Lock}
+\subsubsection{Try Lock}
 \begin{lstlisting} [language = C++, caption = {try\_lock Headers}]
 void try_lock();
 \end{lstlisting}
@@ -144,14 +164,14 @@ void try_lock();
 Try lock function returns if it's possible to lock a mutex.
 Try lock may spuriously fail, which it may give a "false" return value when it should be "true".
 
-\subsection{Unlock}
+\subsubsection{Unlock}
 \begin{lstlisting} [language = C++, caption = {unlock Headers}]
 void unlock();
 \end{lstlisting}
 
 Unlocks the mutex, but it must be locked before unlocking or it give an undefined behavior (program crashes).
 
-\subsubsection{Different type of Mutexes}
+\subsection{Different type of Mutexes}
 Mutexes Types:
 \begin{itemize}
     \item mutex 
@@ -162,7 +182,7 @@ Mutexes Types:
     \item shared\_timed\_mutex
 \end{itemize}
 
-\subsubsection{Mutexes at a Glance}
+\subsection{Mutexes at a Glance}
 See \textbf{Figure \ref{fig:types-of-mutexes}}.
 
 \begin{figure}[h!]
@@ -210,7 +230,7 @@ They have both properities.
 
 % ============= Lock Guard(s) =============
 \section{Lock Guard(s)}
-\section*{Definition}
+\subsection{Definition}
 Lock Guards are mutex wrappers that provides a convenient RAII-style mechanism for owning a \textbf{mutex} for the duration of a scoped block.
 In other words, it's an object to ``owns" a given mutex and controls its locking and unlocking actions in a program safe fashion.
 
@@ -223,46 +243,50 @@ Lock guards can't be copied.
 
 Guard locks can be helpful when dealing with exception handling, since in will make the code more condense and allow the mutex to unlock when the lock guard in out of scope.
 
-\section*{Libraries}
+\subsection{Libraries}
 \underline{Libraries Required}: $<$mutex$>$
 
-\section*{Types of Lock Guards}
-\bigbreak \noindent Different types of lock guards:
+\subsection{Types of Lock Guards}
+\noindent Different types of lock guards:
 \begin{enumerate}
     \item lock guard
+    \item scoped lock
+    \item unique lock 
+    \item shared lock 
+\end{enumerate}
+
+\subsubsection{lock guard}
 \begin{lstlisting} [language = C++, caption = {lock\_guard Headers}]
 template< class Mutex >
 class lock_guard;
 \end{lstlisting}
 
-    \item scoped lock
+\subsubsection{scoped lock}
 \begin{lstlisting} [language = C++, caption = {scoped\_guard Headers}]
 template< class... MutexTypes >
 class scoped_lock;
 \end{lstlisting}
 
-    \item unique lock   
+\subsubsection{unique lock}   
 \begin{lstlisting} [language = C++, caption = {unique\_guard Headers}]
 template< class Mutex >
 class unique_lock;
 \end{lstlisting}
 
-
-    \item shared lock 
+\subsubsection{shared lock}
 \begin{lstlisting} [language = C++, caption = {shared\_guard Headers}]
 template< class Mutex >
 class shared_lock;
 \end{lstlisting}
 
-\end{enumerate}
-
 % ============= Thread =============
 \section{Thread} \label{sec:thread}
 \underline{Definition}: A lightweight sub-task or flow of control that lives inside a process.
 
-\subsection{Join}
+\subsection{Important Functions}
+\subsubsection{Join}
 
-\subsection{Detach}
+\subsubsection{Detach}
 
 % ============= JThread =============
 \section{JThread}
@@ -318,17 +342,28 @@ Your given \textbf{function} is deferred until the shared state of the returned 
 
 % ============= Condition Variables =============
 \section{Condition Variables}
-\underline{Definition}: a mechanism that allows one or more threads to be suspended (put to sleep) until another thread modifies a shared state and notifies them.
+\subsection{Definition}
+A mechanism that allows one or more threads to be suspended (put to sleep) until another thread modifies a shared state and notifies them.
 
-\bigbreak \noindent \underline{Libraries Required}: $<$condition\_variable$>$
+Condition variables are used with mutexes (sections \ref{sec:mutex}).
+You almost always want to use condition variables with mutexes.
+
+\subsection{Libraries Required}
+$<$condition\_variable$>$
 
 
+% ============= Concurrency Patterns =============
+\section{Concurrency Patterns}
+\subsection{Double Checked Locking Pattern}
 
 
 \begin{thebibliography}{}
 
 \bibitem{Shah}
 Mike Shah. (2021, November 10). The what and the why of concurrency |  Introduction to Concurrency in Cpp [Video]. YouTube. \url{https://www.youtube.com/watch?v=Fn0xBsmact4}
+
+\bibitem{O’Dwyer}
+CppCon. (2020, October 6). Back to basics: concurrency - Arthur O’Dwyer - CPPCon 2020 [Video]. YouTube. https://www.youtube.com/watch?v=F6Ipn7gCOsY
 
 \end{thebibliography}
 \end{document}
