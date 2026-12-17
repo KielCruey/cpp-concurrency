@@ -376,9 +376,21 @@ A primitive that acts as a single-use downward counter to block threads until a 
 \subsection{Libraries}
 $<$latch$>$
 
+% ============= Barrier =============
+\section{Barrier}
+Think for a barrier as a pace car, they stop everyone as they arrive, but once everybody is caught up, unblock everyone, and atomicallly refresh the barrier to stop them on their next trip around the loop. \cite{O’Dwyer}
+
+\subsection{Definition}
+A barrier is a resettable latch.
+
+\subsection{Libraries}
+$<$barrier$>$
+
 % ============= Concurrency Patterns =============
 \section{Concurrency Patterns}
 \subsection{Double-Checked Locking Pattern}
+
+\subsection{Blue/Green Pattern (write side)}
 
 % ============= Bibliography =============
 \begin{thebibliography}{}
