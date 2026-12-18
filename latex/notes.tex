@@ -75,7 +75,7 @@
 \section{Basics of Concurrency}
 \subsection{What is Concurrency?}
 Concurrency is when two or more events occur at the same time.
-Multiple things can occur at once, the order matters (the queue), and some tasks have to wait on shared resources. \cite{Shah}
+Multiple things can occur at once, the order matters (the queue), and some tasks have to wait on shared resources. \cite{Shah1}
 When dealing with concurrency, resource management in paramount.
 
 Concurrency can be thought of as more of a software problem.
@@ -104,18 +104,28 @@ Atomicity is an operation behaves as a single, indivisible unit—either it comp
 \subsection{Race Conditions}
 When any shared state gets a written command, then locking and unlocking mechanisms are needed for protection.
 
-A read and a write are race conditions, but a read and a read isn't.
+A read and then a write operations are race conditions, but a read and then a read isn't.
+Normally a race condition is known as a read, modify, and write process.
 
 % ============= RAII-Style Mechanism =============
 \section{RAII-Style Mechanism}
-Is a C++ programming idiom that helps manage lifecycles of a resource to the lifetime of the object.
+RAII is an acronym that stands for \textbf{resource acquisition is initialization}. 
+RAII is a C++ programming idiom that helps manage lifecycles of a resource to the lifetime of the object.
+
+It's a technique what allows programmers to acquire resources and release those resources in the correct order. \cite{Shah2}
+
 
 The implications of these means when creating a class, the \textbf{constructor} and \textbf{destructor} of an object manages the acquisitions and release of resources.
 This includes heap and dynamic memory.
 
+However, there are time when errors or exceptions will occur.
+For RAII, the errors should be thrown via constructor on acquisition of resources or thrown via destructor on release of resources.
+
+RAII helps to promote safer code.
+
 % ============= Lambdas =============
 \section{Lambdas}
-Lambdas are used a lot when creating threads, and a good refresher to help.
+Lambdas are used a lot when creating threads, and it's a good refresher when studying concurrency topics.
 
 % ============= Mutex =============
 \section{Mutex (\underline{Mut}ual \underline{Ex}clusion)} \label{sec:mutex}
@@ -192,7 +202,7 @@ See \textbf{Figure \ref{fig:types-of-mutexes}}.
     \label{fig:types-of-mutexes}
 \end{figure}
 
-\section*{Timed\_Mutex}
+\subsubsection{Timed\_Mutex}
 It's a standard mutex, however it sets a \textbf{time limit} in which it will wait until it acquires a lock.   
 
 In order to facilitate that, some functions are added:
@@ -209,14 +219,14 @@ bool try_lock_until( const std::chrono::time_point<Clock, Duration>& timeout_tim
 \end{lstlisting}
 \end{itemize}
 
-\section*{Recursive\_Mutex}
+\subsubsection{Recursive\_Mutex}
 Recursive mutex allows the same thread to lock the same mutex multiple times without causing a deadlock.
 
-\section*{Recursive\_Timed\_Mutex}
+\subsubsection{Recursive\_Timed\_Mutex}
 Just like timed\_mutex and recursive\_mutex, recursive\_timed\_mutex had both properties.
 Refer to timed\_mutex functions, since those functions are contained in recursive\_timed\_mutex class.
 
-\section*{Shared\_Mutex (Reader-Writer Mutex)}
+\subsubsection{Shared\_Mutex (Reader-Writer Mutex)}
 Shared Mutexes are performance based mutexes that focus on reading.
 They are allowed to skip in front of the mutex queue if multiple mutexes require action from the operating system.
 
@@ -224,7 +234,7 @@ Standard mutuxes require threads to wait inline, however shared mutexes don't ha
 
 Shared mutexes does not guarantee strict FIFO queueing or lock priority.
 
-\section*{Shared\_Timed\_Mutex (Reader-Writer Mutex)}
+\subsubsection{Shared\_Timed\_Mutex (Reader-Writer Mutex)}
 Refer to shared\_mutex and timed\_mutex.
 They have both properities.
 
@@ -244,7 +254,7 @@ Lock guards can't be copied.
 Guard locks can be helpful when dealing with exception handling, since in will make the code more condense and allow the mutex to unlock when the lock guard in out of scope.
 
 \subsection{Libraries}
-\underline{Libraries Required}: $<$mutex$>$
+$<$mutex$>$
 
 \subsection{Types of Lock Guards}
 \noindent Different types of lock guards:
@@ -281,7 +291,10 @@ class shared_lock;
 
 % ============= Thread =============
 \section{Thread} \label{sec:thread}
-\underline{Definition}: A lightweight sub-task or flow of control that lives inside a process.
+\subsection{Definition}
+A lightweight sub-task or flow of control that lives inside a process.
+
+\subsection{Libraries}
 
 \subsection{Important Functions}
 \subsubsection{Join}
@@ -291,11 +304,7 @@ class shared_lock;
 % ============= JThread =============
 \subsection{Different Type of Threads}
 \subsubsection{JThread}
-\underline{Definition}: a modern replacement for std::thread that represents a single thread of execution. The "j" stands for joining, which directly highlights its core purpose: it implements the RAII (Resource Acquisition Is Initialization) pattern for managing thread lifecycles.
-
-% ============= Process =============
-\section{Process}
-\underline{Definition}: An active instance of a program with its own isolated memory space and system resources 
+\underline{Definition}: a modern replacement for std::thread that represents a single thread of execution. The "j" stands for joining, which directly highlights its core purpose: it implements the RAII (Resource Acquisition Is Initialization) pattern for managing thread lifecycles
 
 % ============= Async =============
 \section{Async}
@@ -331,15 +340,22 @@ Your given \textbf{function} is deferred until the shared state of the returned 
 
 % ============= Atomics =============
 \section{Atomics}
-\underline{Definition}: operations or types that guarantee indivisible execution and inter-thread synchronization without the use of explicit locks (like mutexes).
+\subsection{Definition}
+A operations or types that guarantee indivisible execution and inter-thread synchronization without the use of explicit locks (like mutexes).
 
-\bigbreak \noindent \underline{Libraries Required}: $<$atomic$>$
+Atomic operation is an operation that is guaranteed to execute as a single transaction. \cite{Pikus}
+Atomics satisfy atomicity propery.
+
+\subsection{Libraries Required}
+ $<$atomic$>$
 
 % ============= Stop Token =============
 \section{Stop Token}
-\underline{Definition}: is a thread-safe, lightweight C++20 class that provides a read-only view of a shared stop-state to check whether an asynchronous operation or a std::jthread has been asked to stop.
+\subsection{Definition}
+Stop token is a thread-safe, lightweight C++20 class that provides a read-only view of a shared stop-state to check whether an asynchronous operation or a std::jthread has been asked to stop.
 
-\bigbreak \noindent \underline{Libraries Required}: $<$stop\_token$>$
+\subsection{Libraries Required}
+$<$stop\_token$>$
 
 % ============= Condition Variables =============
 \section{Condition Variables}
@@ -395,11 +411,19 @@ $<$barrier$>$
 % ============= Bibliography =============
 \begin{thebibliography}{}
 
-\bibitem{Shah}
+\bibitem{Shah1}
 Mike Shah. (2021, November 10). The what and the why of concurrency |  Introduction to Concurrency in Cpp [Video]. YouTube. \url{https://www.youtube.com/watch?v=Fn0xBsmact4}
+
+
+\bibitem{Shah2}
+Mike Shah. (2022, March 31). Classes part 9 - Resource Acquisition is Initialization (RAII) Ep. 45 [Video]. YouTube. \url{https://www.youtube.com/watch?v=T3etG2THif8}
 
 \bibitem{O’Dwyer}
 CppCon. (2020, October 6). Back to basics: concurrency - Arthur O’Dwyer - CPPCon 2020 [Video]. YouTube. https://www.youtube.com/watch?v=F6Ipn7gCOsY
 
+\bibitem{Pikus}
+CppCon. (2017, October 10). CppCon 2017: Fedor Pikus “C++ atomics, from basic to advanced.  What do they really do?” [Video]. YouTube. \url{https://www.youtube.com/watch?v=ZQFzMfHIxng}
+
 \end{thebibliography}
+
 \end{document}
