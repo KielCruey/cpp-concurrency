@@ -202,6 +202,22 @@ See \textbf{Figure \ref{fig:types-of-mutexes}}.
     \label{fig:types-of-mutexes}
 \end{figure}
 
+\subsubsection{Mutex}
+\begin{lstlisting} [language = C++, caption = {mutex example}]
+#include <mutex>
+
+std::mutex m;
+int num{};
+
+int main(){
+    for(int i = 0; i <= 1000000; i++){
+        m.lock();
+        num++;
+        m.unlock();
+    }
+}
+\end{lstlisting}
+
 \subsubsection{Timed\_Mutex}
 It's a standard mutex, however it sets a \textbf{time limit} in which it will wait until it acquires a lock.   
 
@@ -247,11 +263,13 @@ In other words, it's an object to ``owns" a given mutex and controls its locking
 Additionally, the lock guard helps with unlocking.
 When the lock guard gets out of scope, it automatically unlocks the mutex.
 It's a protection mechanism for preventing deadlocks for example.
+The locking and unlocking is automatic.
 
 Lock guards also don't allow a nullptr to be assigned to it, therefore, they can help with checking for nulls.
 Lock guards can't be copied.
 
 Guard locks can be helpful when dealing with exception handling, since in will make the code more condense and allow the mutex to unlock when the lock guard in out of scope.
+If an exception occurs, the lock guard becomes out of scope, therefore releasing the mutex.
 
 \subsection{Libraries}
 $<$mutex$>$

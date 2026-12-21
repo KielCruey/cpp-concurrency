@@ -18,11 +18,12 @@
 \contentsline {subsubsection}{\numberline {4.4.3}Unlock}{3}{subsubsection.4.4.3}%
 \contentsline {subsection}{\numberline {4.5}Different type of Mutexes}{3}{subsection.4.5}%
 \contentsline {subsection}{\numberline {4.6}Mutexes at a Glance}{3}{subsection.4.6}%
-\contentsline {subsubsection}{\numberline {4.6.1}Timed\_Mutex}{3}{subsubsection.4.6.1}%
-\contentsline {subsubsection}{\numberline {4.6.2}Recursive\_Mutex}{3}{subsubsection.4.6.2}%
-\contentsline {subsubsection}{\numberline {4.6.3}Recursive\_Timed\_Mutex}{3}{subsubsection.4.6.3}%
-\contentsline {subsubsection}{\numberline {4.6.4}Shared\_Mutex (Reader-Writer Mutex)}{3}{subsubsection.4.6.4}%
-\contentsline {subsubsection}{\numberline {4.6.5}Shared\_Timed\_Mutex (Reader-Writer Mutex)}{4}{subsubsection.4.6.5}%
+\contentsline {subsubsection}{\numberline {4.6.1}Mutex}{3}{subsubsection.4.6.1}%
+\contentsline {subsubsection}{\numberline {4.6.2}Timed\_Mutex}{3}{subsubsection.4.6.2}%
+\contentsline {subsubsection}{\numberline {4.6.3}Recursive\_Mutex}{4}{subsubsection.4.6.3}%
+\contentsline {subsubsection}{\numberline {4.6.4}Recursive\_Timed\_Mutex}{4}{subsubsection.4.6.4}%
+\contentsline {subsubsection}{\numberline {4.6.5}Shared\_Mutex (Reader-Writer Mutex)}{4}{subsubsection.4.6.5}%
+\contentsline {subsubsection}{\numberline {4.6.6}Shared\_Timed\_Mutex (Reader-Writer Mutex)}{4}{subsubsection.4.6.6}%
 \contentsline {section}{\numberline {5}Lock Guard(s)}{4}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Definition}{4}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Libraries}{4}{subsection.5.2}%
@@ -33,13 +34,13 @@
 \contentsline {subsubsection}{\numberline {5.3.4}shared lock}{4}{subsubsection.5.3.4}%
 \contentsline {section}{\numberline {6}Thread}{4}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Definition}{4}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Libraries}{4}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Important Functions}{4}{subsection.6.3}%
-\contentsline {subsubsection}{\numberline {6.3.1}Join}{4}{subsubsection.6.3.1}%
-\contentsline {subsubsection}{\numberline {6.3.2}Detach}{4}{subsubsection.6.3.2}%
-\contentsline {subsection}{\numberline {6.4}Different Type of Threads}{4}{subsection.6.4}%
-\contentsline {subsubsection}{\numberline {6.4.1}JThread}{4}{subsubsection.6.4.1}%
-\contentsline {section}{\numberline {7}Async}{4}{section.7}%
+\contentsline {subsection}{\numberline {6.2}Libraries}{5}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Important Functions}{5}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}Join}{5}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}Detach}{5}{subsubsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.4}Different Type of Threads}{5}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}JThread}{5}{subsubsection.6.4.1}%
+\contentsline {section}{\numberline {7}Async}{5}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Launch Policy}{5}{subsection.7.1}%
 \contentsline {subsubsection}{\numberline {7.1.1}launch::async}{5}{subsubsection.7.1.1}%
 \contentsline {subsubsection}{\numberline {7.1.2}launch::deferred}{5}{subsubsection.7.1.2}%
@@ -55,14 +56,14 @@
 \contentsline {section}{\numberline {13}Condition Variables}{5}{section.13}%
 \contentsline {subsection}{\numberline {13.1}Definition}{5}{subsection.13.1}%
 \contentsline {subsection}{\numberline {13.2}Libraries Required}{5}{subsection.13.2}%
-\contentsline {section}{\numberline {14}Semaphores}{5}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Definition}{5}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Libraries}{5}{subsection.14.2}%
-\contentsline {subsection}{\numberline {14.3}Different Types of Semaphores}{5}{subsection.14.3}%
-\contentsline {subsubsection}{\numberline {14.3.1}Counting Semaphore}{5}{subsubsection.14.3.1}%
-\contentsline {subsubsection}{\numberline {14.3.2}Binary Semaphore}{5}{subsubsection.14.3.2}%
-\contentsline {section}{\numberline {15}Latch}{5}{section.15}%
-\contentsline {subsection}{\numberline {15.1}Definition}{5}{subsection.15.1}%
+\contentsline {section}{\numberline {14}Semaphores}{6}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Definition}{6}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Libraries}{6}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Different Types of Semaphores}{6}{subsection.14.3}%
+\contentsline {subsubsection}{\numberline {14.3.1}Counting Semaphore}{6}{subsubsection.14.3.1}%
+\contentsline {subsubsection}{\numberline {14.3.2}Binary Semaphore}{6}{subsubsection.14.3.2}%
+\contentsline {section}{\numberline {15}Latch}{6}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Definition}{6}{subsection.15.1}%
 \contentsline {subsection}{\numberline {15.2}Libraries}{6}{subsection.15.2}%
 \contentsline {section}{\numberline {16}Barrier}{6}{section.16}%
 \contentsline {subsection}{\numberline {16.1}Definition}{6}{subsection.16.1}%
