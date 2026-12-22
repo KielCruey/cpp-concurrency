@@ -10,7 +10,7 @@
 \contentsline {section}{\numberline {3}Lambdas}{2}{section.3}%
 \contentsline {section}{\numberline {4}Mutex (\underline {Mut}ual \underline {Ex}clusion)}{2}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Definition}{2}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Description}{2}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.2}Description}{3}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Libraries}{3}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Important Functions}{3}{subsection.4.4}%
 \contentsline {subsubsection}{\numberline {4.4.1}Lock}{3}{subsubsection.4.4.1}%
@@ -19,7 +19,7 @@
 \contentsline {subsection}{\numberline {4.5}Different type of Mutexes}{3}{subsection.4.5}%
 \contentsline {subsection}{\numberline {4.6}Mutexes at a Glance}{3}{subsection.4.6}%
 \contentsline {subsubsection}{\numberline {4.6.1}Mutex}{3}{subsubsection.4.6.1}%
-\contentsline {subsubsection}{\numberline {4.6.2}Timed\_Mutex}{3}{subsubsection.4.6.2}%
+\contentsline {subsubsection}{\numberline {4.6.2}Timed\_Mutex}{4}{subsubsection.4.6.2}%
 \contentsline {subsubsection}{\numberline {4.6.3}Recursive\_Mutex}{4}{subsubsection.4.6.3}%
 \contentsline {subsubsection}{\numberline {4.6.4}Recursive\_Timed\_Mutex}{4}{subsubsection.4.6.4}%
 \contentsline {subsubsection}{\numberline {4.6.5}Shared\_Mutex (Reader-Writer Mutex)}{4}{subsubsection.4.6.5}%
@@ -30,10 +30,10 @@
 \contentsline {subsection}{\numberline {5.3}Types of Lock Guards}{4}{subsection.5.3}%
 \contentsline {subsubsection}{\numberline {5.3.1}lock guard}{4}{subsubsection.5.3.1}%
 \contentsline {subsubsection}{\numberline {5.3.2}scoped lock}{4}{subsubsection.5.3.2}%
-\contentsline {subsubsection}{\numberline {5.3.3}unique lock}{4}{subsubsection.5.3.3}%
-\contentsline {subsubsection}{\numberline {5.3.4}shared lock}{4}{subsubsection.5.3.4}%
-\contentsline {section}{\numberline {6}Thread}{4}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Definition}{4}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {5.3.3}unique lock}{5}{subsubsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.4}shared lock}{5}{subsubsection.5.3.4}%
+\contentsline {section}{\numberline {6}Thread}{5}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Definition}{5}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Libraries}{5}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Important Functions}{5}{subsection.6.3}%
 \contentsline {subsubsection}{\numberline {6.3.1}Join}{5}{subsubsection.6.3.1}%
@@ -50,14 +50,20 @@
 \contentsline {subsubsection}{\numberline {9.1.1}launch::async}{5}{subsubsection.9.1.1}%
 \contentsline {subsubsection}{\numberline {9.1.2}launch::deferred}{5}{subsubsection.9.1.2}%
 \contentsline {section}{\numberline {10}Future}{5}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Definition}{5}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Libraries Required}{5}{subsection.10.2}%
 \contentsline {section}{\numberline {11}Promise}{5}{section.11}%
-\contentsline {section}{\numberline {12}Package Task}{5}{section.12}%
-\contentsline {section}{\numberline {13}Atomics}{5}{section.13}%
-\contentsline {subsection}{\numberline {13.1}Definition}{5}{subsection.13.1}%
-\contentsline {subsection}{\numberline {13.2}Libraries Required}{5}{subsection.13.2}%
-\contentsline {section}{\numberline {14}Stop Token}{5}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Definition}{5}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Libraries Required}{5}{subsection.14.2}%
+\contentsline {subsection}{\numberline {11.1}Definition}{5}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Libraries Required}{5}{subsection.11.2}%
+\contentsline {section}{\numberline {12}Package Task}{6}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Definition}{6}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Libraries Required}{6}{subsection.12.2}%
+\contentsline {section}{\numberline {13}Atomics}{6}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Definition}{6}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Libraries Required}{6}{subsection.13.2}%
+\contentsline {section}{\numberline {14}Stop Token}{6}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Definition}{6}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Libraries Required}{6}{subsection.14.2}%
 \contentsline {section}{\numberline {15}Condition Variables}{6}{section.15}%
 \contentsline {subsection}{\numberline {15.1}Definition}{6}{subsection.15.1}%
 \contentsline {subsection}{\numberline {15.2}Libraries Required}{6}{subsection.15.2}%
@@ -73,6 +79,6 @@
 \contentsline {section}{\numberline {18}Barrier}{6}{section.18}%
 \contentsline {subsection}{\numberline {18.1}Definition}{6}{subsection.18.1}%
 \contentsline {subsection}{\numberline {18.2}Libraries}{6}{subsection.18.2}%
-\contentsline {section}{\numberline {19}Concurrency Patterns}{6}{section.19}%
-\contentsline {subsection}{\numberline {19.1}Double-Checked Locking Pattern}{6}{subsection.19.1}%
-\contentsline {subsection}{\numberline {19.2}Blue/Green Pattern (write side)}{6}{subsection.19.2}%
+\contentsline {section}{\numberline {19}Concurrency Patterns}{7}{section.19}%
+\contentsline {subsection}{\numberline {19.1}Double-Checked Locking Pattern}{7}{subsection.19.1}%
+\contentsline {subsection}{\numberline {19.2}Blue/Green Pattern (write side)}{7}{subsection.19.2}%

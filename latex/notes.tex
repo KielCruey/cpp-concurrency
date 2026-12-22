@@ -207,16 +207,21 @@ See \textbf{Figure \ref{fig:types-of-mutexes}}.
 \subsubsection{Mutex}
 \begin{lstlisting} [language = C++, caption = {mutex example}]
 #include <mutex>
+#include <thread>
 
 std::mutex m;
 int num{};
 
-int main(){
+int increment() {
     for(int i = 0; i <= 1000000; i++){
         m.lock();
         num++;
         m.unlock();
     }
+}
+
+int main(){
+    std::thread t(increment)
 }
 \end{lstlisting}
 
@@ -361,22 +366,26 @@ Your given \textbf{function} is deferred until the shared state of the returned 
 
 % ============= Future =============
 \section{Future}
-\underline{Definition}: is a class template that acts as a placeholder or a handle for a value (or exception) that will eventually be computed by an asynchronous operation.
+\subsection{Definition}
+A future is a class template that acts as a placeholder or a handle for a value (or exception) that will eventually be computed by an asynchronous operation.
 
-\bigbreak \noindent \underline{Libraries Required}: $<$future$>$
+\subsection{Libraries Required}
+$<$future$>$
 
 % ============= Promise =============
 \section{Promise}
-\underline{Definition}: is a mechanism to store a value or an exception that will be asynchronously retrieved by another thread.
+\subsection{Definition}: 
+A promise is a mechanism to store a value or an exception that will be asynchronously retrieved by another thread.
 
-\bigbreak \noindent \underline{Libraries Required}: $<$future$>$
+\subsection{Libraries Required}
+$<$future$>$
 
 % ============= Package Task =============
 \section{Package Task}
-\underline{Definition}: class template that wraps any callable target (such as a function, lambda expression, or bind expression) so that its return value or thrown exception can be retrieved asynchronously via a std::future.
+\subsection{Definition}: class template that wraps any callable target (such as a function, lambda expression, or bind expression) so that its return value or thrown exception can be retrieved asynchronously via a std::future.
 
-\bigbreak \noindent \underline{Libraries Required}: $<$future$>$
-
+\subsection{Libraries Required}
+$<$future$>$
 
 % ============= Atomics =============
 \section{Atomics}
@@ -384,7 +393,7 @@ Your given \textbf{function} is deferred until the shared state of the returned 
 A operations or types that guarantee indivisible execution and inter-thread synchronization without the use of explicit locks (like mutexes).
 
 Atomic operation is an operation that is guaranteed to execute as a single transaction. \cite{Pikus}
-Atomics satisfy atomicity propery.
+Atomics satisfy atomicity property.
 
 \subsection{Libraries Required}
  $<$atomic$>$
@@ -454,7 +463,6 @@ $<$barrier$>$
 \bibitem{Shah1}
 Mike Shah. (2021, November 10). The what and the why of concurrency |  Introduction to Concurrency in Cpp [Video]. YouTube. \url{https://www.youtube.com/watch?v=Fn0xBsmact4}
 
-
 \bibitem{Shah2}
 Mike Shah. (2022, March 31). Classes part 9 - Resource Acquisition is Initialization (RAII) Ep. 45 [Video]. YouTube. \url{https://www.youtube.com/watch?v=T3etG2THif8}
 
@@ -472,7 +480,6 @@ https://medium.com/@vgasparyan1995/let-me-detach-those-threads-for-you-2de014b26
 
 \bibitem{wiki}
 Wikipedia contributors. (2026, December 11). Thread (computing). Wikipedia. \url{https://en.wikipedia.org/wiki/Thread_%28computing%29}
-
 
 \end{thebibliography}
 
