@@ -92,6 +92,8 @@ To understand concurrency properly, you have to understand CPU instructions.
 \subsection{Processes}
 A process is an independent program with its own memory and resource space.
 
+a process is a unit of resources, while a thread is a unit of scheduling and execution. \cite{wiki}
+
 \subsection{Threads}
 A Thread are small execution inside a process that shares memory and resource space.
 
@@ -312,17 +314,37 @@ class shared_lock;
 \subsection{Definition}
 A lightweight sub-task or flow of control that lives inside a process.
 
+
+In computer science, a thread of execution is the smallest sequence of programmed instructions that can be managed independently by a scheduler, which is typically a part of the operating system. \cite{wiki}
+
+A thread must join or detach before the destruction.
+
 \subsection{Libraries}
 
 \subsection{Important Functions}
 \subsubsection{Join}
 
+
 \subsubsection{Detach}
 
 % ============= JThread =============
-\subsection{Different Type of Threads}
-\subsubsection{JThread}
-\underline{Definition}: a modern replacement for std::thread that represents a single thread of execution. The "j" stands for joining, which directly highlights its core purpose: it implements the RAII (Resource Acquisition Is Initialization) pattern for managing thread lifecycles
+\section{JThread}
+\subsection{Definition}
+The jthread is a wrapper around a thread, which it implements the RAII (Resource Acquisition Is Initialization) pattern for managing thread lifecycle.
+The "j" stands for joinable, unlike the thread section, a jthread or \textbf{joinable} thread automatically triggers the .join() function when created.
+
+A modern replacement for std::thread that represents a single thread of execution. 
+Additionally, a jthread have an ability to interrupt using a stop token mechanisms. \cite{Gasparyan1}
+
+
+\subsection{Important Functions}
+
+\subsubsection{get\_stop\_source}
+\subsubsection{get\_stop\_token}
+\subsubsection{request\_stop}
+
+% ============= PThread =============
+\section{PThread}
 
 % ============= Async =============
 \section{Async}
@@ -370,7 +392,7 @@ Atomics satisfy atomicity propery.
 % ============= Stop Token =============
 \section{Stop Token}
 \subsection{Definition}
-Stop token is a thread-safe, lightweight C++20 class that provides a read-only view of a shared stop-state to check whether an asynchronous operation or a std::jthread has been asked to stop.
+Stop token is a thread-safe, lightweight C++20 class that provides a read-only view of a shared stop-state to check whether an asynchronous operation or a std::jthread object to cease operating.
 
 \subsection{Libraries Required}
 $<$stop\_token$>$
@@ -441,6 +463,16 @@ CppCon. (2020, October 6). Back to basics: concurrency - Arthur O’Dwyer - CPPC
 
 \bibitem{Pikus}
 CppCon. (2017, October 10). CppCon 2017: Fedor Pikus “C++ atomics, from basic to advanced.  What do they really do?” [Video]. YouTube. \url{https://www.youtube.com/watch?v=ZQFzMfHIxng}
+
+\bibitem{Gasparyan1}
+https://medium.com/@vgasparyan1995/a-new-thread-in-c-20-jthread-ebd121ae8906
+
+\bibitem{Gasparyan2}
+https://medium.com/@vgasparyan1995/let-me-detach-those-threads-for-you-2de014b26394
+
+\bibitem{wiki}
+Wikipedia contributors. (2026, December 11). Thread (computing). Wikipedia. \url{https://en.wikipedia.org/wiki/Thread_%28computing%29}
+
 
 \end{thebibliography}
 

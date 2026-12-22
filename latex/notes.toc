@@ -11,7 +11,7 @@
 \contentsline {section}{\numberline {4}Mutex (\underline {Mut}ual \underline {Ex}clusion)}{2}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Definition}{2}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Description}{2}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Libraries}{2}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.3}Libraries}{3}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Important Functions}{3}{subsection.4.4}%
 \contentsline {subsubsection}{\numberline {4.4.1}Lock}{3}{subsubsection.4.4.1}%
 \contentsline {subsubsection}{\numberline {4.4.2}Try Lock}{3}{subsubsection.4.4.2}%
@@ -38,36 +38,41 @@
 \contentsline {subsection}{\numberline {6.3}Important Functions}{5}{subsection.6.3}%
 \contentsline {subsubsection}{\numberline {6.3.1}Join}{5}{subsubsection.6.3.1}%
 \contentsline {subsubsection}{\numberline {6.3.2}Detach}{5}{subsubsection.6.3.2}%
-\contentsline {subsection}{\numberline {6.4}Different Type of Threads}{5}{subsection.6.4}%
-\contentsline {subsubsection}{\numberline {6.4.1}JThread}{5}{subsubsection.6.4.1}%
-\contentsline {section}{\numberline {7}Async}{5}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Launch Policy}{5}{subsection.7.1}%
-\contentsline {subsubsection}{\numberline {7.1.1}launch::async}{5}{subsubsection.7.1.1}%
-\contentsline {subsubsection}{\numberline {7.1.2}launch::deferred}{5}{subsubsection.7.1.2}%
-\contentsline {section}{\numberline {8}Future}{5}{section.8}%
-\contentsline {section}{\numberline {9}Promise}{5}{section.9}%
-\contentsline {section}{\numberline {10}Package Task}{5}{section.10}%
-\contentsline {section}{\numberline {11}Atomics}{5}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Definition}{5}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Libraries Required}{5}{subsection.11.2}%
-\contentsline {section}{\numberline {12}Stop Token}{5}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Definition}{5}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Libraries Required}{5}{subsection.12.2}%
-\contentsline {section}{\numberline {13}Condition Variables}{5}{section.13}%
+\contentsline {section}{\numberline {7}JThread}{5}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Definition}{5}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Important Functions}{5}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}get\_stop\_source}{5}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}get\_stop\_token}{5}{subsubsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}request\_stop}{5}{subsubsection.7.2.3}%
+\contentsline {section}{\numberline {8}PThread}{5}{section.8}%
+\contentsline {section}{\numberline {9}Async}{5}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Launch Policy}{5}{subsection.9.1}%
+\contentsline {subsubsection}{\numberline {9.1.1}launch::async}{5}{subsubsection.9.1.1}%
+\contentsline {subsubsection}{\numberline {9.1.2}launch::deferred}{5}{subsubsection.9.1.2}%
+\contentsline {section}{\numberline {10}Future}{5}{section.10}%
+\contentsline {section}{\numberline {11}Promise}{5}{section.11}%
+\contentsline {section}{\numberline {12}Package Task}{5}{section.12}%
+\contentsline {section}{\numberline {13}Atomics}{5}{section.13}%
 \contentsline {subsection}{\numberline {13.1}Definition}{5}{subsection.13.1}%
 \contentsline {subsection}{\numberline {13.2}Libraries Required}{5}{subsection.13.2}%
-\contentsline {section}{\numberline {14}Semaphores}{6}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Definition}{6}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Libraries}{6}{subsection.14.2}%
-\contentsline {subsection}{\numberline {14.3}Different Types of Semaphores}{6}{subsection.14.3}%
-\contentsline {subsubsection}{\numberline {14.3.1}Counting Semaphore}{6}{subsubsection.14.3.1}%
-\contentsline {subsubsection}{\numberline {14.3.2}Binary Semaphore}{6}{subsubsection.14.3.2}%
-\contentsline {section}{\numberline {15}Latch}{6}{section.15}%
+\contentsline {section}{\numberline {14}Stop Token}{5}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Definition}{5}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Libraries Required}{5}{subsection.14.2}%
+\contentsline {section}{\numberline {15}Condition Variables}{6}{section.15}%
 \contentsline {subsection}{\numberline {15.1}Definition}{6}{subsection.15.1}%
-\contentsline {subsection}{\numberline {15.2}Libraries}{6}{subsection.15.2}%
-\contentsline {section}{\numberline {16}Barrier}{6}{section.16}%
+\contentsline {subsection}{\numberline {15.2}Libraries Required}{6}{subsection.15.2}%
+\contentsline {section}{\numberline {16}Semaphores}{6}{section.16}%
 \contentsline {subsection}{\numberline {16.1}Definition}{6}{subsection.16.1}%
 \contentsline {subsection}{\numberline {16.2}Libraries}{6}{subsection.16.2}%
-\contentsline {section}{\numberline {17}Concurrency Patterns}{6}{section.17}%
-\contentsline {subsection}{\numberline {17.1}Double-Checked Locking Pattern}{6}{subsection.17.1}%
-\contentsline {subsection}{\numberline {17.2}Blue/Green Pattern (write side)}{6}{subsection.17.2}%
+\contentsline {subsection}{\numberline {16.3}Different Types of Semaphores}{6}{subsection.16.3}%
+\contentsline {subsubsection}{\numberline {16.3.1}Counting Semaphore}{6}{subsubsection.16.3.1}%
+\contentsline {subsubsection}{\numberline {16.3.2}Binary Semaphore}{6}{subsubsection.16.3.2}%
+\contentsline {section}{\numberline {17}Latch}{6}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Definition}{6}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Libraries}{6}{subsection.17.2}%
+\contentsline {section}{\numberline {18}Barrier}{6}{section.18}%
+\contentsline {subsection}{\numberline {18.1}Definition}{6}{subsection.18.1}%
+\contentsline {subsection}{\numberline {18.2}Libraries}{6}{subsection.18.2}%
+\contentsline {section}{\numberline {19}Concurrency Patterns}{6}{section.19}%
+\contentsline {subsection}{\numberline {19.1}Double-Checked Locking Pattern}{6}{subsection.19.1}%
+\contentsline {subsection}{\numberline {19.2}Blue/Green Pattern (write side)}{6}{subsection.19.2}%
