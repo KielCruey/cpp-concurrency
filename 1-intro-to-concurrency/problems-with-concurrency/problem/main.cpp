@@ -1,14 +1,13 @@
-#include <atomic>
 #include <thread>
 #include <iostream>
 
-// using std::atomic lib, solves race conditions
-
-std::atomic<int> counter{};
+// program should increment counter to 2 million, however it doesn't.
+// proper concurrency mechanisms aren't used
+int counter{};
 
 void count() {
     for (int i = 0; i < 1'000'000; i++) {
-        counter += 1;
+        counter++;
     }
 }
 
@@ -21,5 +20,5 @@ int main() {
 
     std::cout << counter;
 
-	return 0;
+    return 0;
 }

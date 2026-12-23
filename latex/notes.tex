@@ -139,6 +139,7 @@ Note: unlocking mutexes should always occur inside a destructor.
 
 \subsection{Description}
 To understand mutexes, a section of code (via thread or process) contains \textbf{critical section} via shared resource, a lock must protect that data to prevent other threads or processes effecting the data.
+The critical section is read-modify-write (RMW) operations.
 A lock is a mechanism to help make sure atomic to complete its operation.
 Once it's complete, the lock will be released and let other resources access the new data.
 

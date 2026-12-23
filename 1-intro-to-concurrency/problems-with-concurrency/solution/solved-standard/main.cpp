@@ -1,11 +1,17 @@
 #include <thread>
+#include <mutex>
 #include <iostream>
 
+// using std::atomic lib, solves race conditions
+// since the critical section of read-modify-write (RMW) is preserved
+std::mutex m;
 int counter{};
 
 void count() {
     for (int i = 0; i < 1'000'000; i++) {
-        counter++;
+        m.lock();
+        counter += 1;
+        m.unlock();
     }
 }
 
@@ -18,5 +24,5 @@ int main() {
 
     std::cout << counter;
 
-    return 0;
+	return 0;
 }
