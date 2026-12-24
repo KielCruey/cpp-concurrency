@@ -3,7 +3,6 @@
 #include <chrono>
 
 // when you detach a thread, you can never reference it again
-
 int counter{};
 
 static void backgroundTask() {
