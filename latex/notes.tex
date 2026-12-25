@@ -354,7 +354,10 @@ Additionally, a jthread have an ability to interrupt using a stop token mechanis
 
 % ============= Async =============
 \section{Async}
-\underline{Definition}: a mechanism the function f asynchronously (potentially in a separate thread which may be part of a thread pool) and returns a std::future that will eventually hold the result of that function call.
+\underline{Definition}
+Async is a mechanism the function ``f'' asynchronously (potentially in a separate thread which may be part of a thread pool) and returns a std::future that will eventually hold the result of that function call.
+
+Good article on async \cite{Yapa}.
 
 \subsection{Launch Policy}
 Launch policies allow the programmer when to trigger the async operation(s).
@@ -369,6 +372,9 @@ Your given \textbf{function} is deferred until the shared state of the returned 
 \section{Future}
 \subsection{Definition}
 A future is a class template that acts as a placeholder or a handle for a value (or exception) that will eventually be computed by an asynchronous operation.
+
+Calling future_name.get() multiple times will cause undefined behavior.
+Get() can be called only once per future.
 
 \subsection{Libraries Required}
 $<$future$>$
@@ -481,6 +487,9 @@ https://medium.com/@vgasparyan1995/let-me-detach-those-threads-for-you-2de014b26
 
 \bibitem{wiki}
 Wikipedia contributors. (2026, December 11). Thread (computing). Wikipedia. \url{https://en.wikipedia.org/wiki/Thread_%28computing%29}
+
+\bibitem{Yapa}
+https://medium.com/@tharindulakmalyapa/std-async-a-friendly-guide-to-modern-c-asynchronous-programming-85486d21cf16
 
 \end{thebibliography}
 
