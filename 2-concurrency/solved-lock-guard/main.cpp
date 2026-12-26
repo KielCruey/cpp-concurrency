@@ -2,8 +2,6 @@
 #include <mutex>
 #include <iostream>
 
-// using std::atomic lib, solves race conditions
-// since the critical section of read-modify-write (RMW) is preserved
 std::mutex m;
 int counter{};
 
