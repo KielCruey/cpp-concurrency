@@ -1,0 +1,496 @@
+\documentclass[twocolumn, 11pt]{article}
+
+% references to other parts of the paper if clicked
+\usepackage{hyperref} 
+
+% putting code in paper
+\usepackage{listings} 
+\renewcommand\lstlistingname{Source Code}
+\renewcommand\lstlistlistingname{Source Code}
+
+% code color style
+\usepackage{xcolor}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{dred}{rgb}{0.545,0,0}
+\definecolor{dblue}{rgb}{0,0,0.545}
+\definecolor{lgrey}{rgb}{0.9,0.9,0.9}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.6}
+\lstset{ 
+    backgroundcolor=\color{lgrey},  
+    basicstyle=\footnotesize \ttfamily \color{black} \bfseries,   
+    breakatwhitespace=false,       
+    breaklines=true,               
+    captionpos=b,                   
+    commentstyle=\color{dkgreen},   
+    deletekeywords={...},          
+    escapeinside={\%*}{*)},                  
+    frame=single,                  
+    keywordstyle=\color{purple},  
+    morekeywords={BRIEFDescriptorConfig,string,TiXmlNode,DetectorDescriptorConfigContainer,istringstream,cerr,exit}, 
+    identifierstyle=\color{black},
+    stringstyle=\color{blue},      
+    language=C++,                
+    numbers=right,                 
+    numbersep=5pt,                  
+    numberstyle=\tiny\color{black}, 
+    rulecolor=\color{black},        
+    showspaces=false,               
+    showstringspaces=false,        
+    showtabs=false,                
+    stepnumber=1,                   
+    tabsize=5,                     
+    title=\lstname,                 
+}
+
+% for piece-wise functions
+\usepackage{amsmath}
+
+% decreasing the left and right margins
+\usepackage{blindtext}
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    total={170mm,260mm},
+    left=15mm,
+    right=15mm,
+    top=20mm,
+}
+
+\usepackage{graphicx} % can add images to paper
+\usepackage{float} 
+\usepackage{adjustbox} % adjusting pictures
+\graphicspath{ {pictures/} }
+
+% ============= Title =============
+\title{C++ Concurrency}
+\author{Kiel Cruey}
+\date{}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+% ============= Concurrency =============
+\section{Basics of Concurrency}
+\subsection{What is Concurrency?}
+Concurrency is when two or more events occur at the same time.
+Multiple things can occur at once, the order matters (the queue), and some tasks have to wait on shared resources. \cite{Shah1}
+When dealing with concurrency, resource management in paramount.
+
+Concurrency can be thought of as more of a software problem.
+
+\subsection{What is Parallelism?}
+Parallelism occurs when running multiple calculations, instructions, or tasks at the exact same moment using multiple processing units.
+
+Parallelism can be thought of as more of a hardware problem.
+If you have multiple CPUs, you have a capability for parallelism. \cite{O’Dwyer}
+
+\subsection{Instructions}
+To understand concurrency properly, you have to understand CPU instructions.
+
+\subsection{Processes}
+A process is an independent program with its own memory and resource space.
+
+a process is a unit of resources, while a thread is a unit of scheduling and execution. \cite{wiki}
+
+\subsection{Threads}
+A Thread are small execution inside a process that shares memory and resource space.
+
+When a thread's job is done and has nothing else to do, the verbage use is \underline{joinable}.
+You must call the .join() function before destorying it, and this will block or ``wait" any other thread's job. \cite{O’Dwyer}
+
+\subsection{Atomicity}
+Atomicity is an operation behaves as a single, indivisible unit—either it completes entirely or it doesn't happen at all, with no half-finished or intermediate states visible to anything else.
+
+\subsection{Race Conditions}
+When any shared state gets a written command, then locking and unlocking mechanisms are needed for protection.
+
+A read and then a write operations are race conditions, but a read and then a read isn't.
+Normally a race condition is known as a read, modify, and write process.
+
+% ============= RAII-Style Mechanism =============
+\section{RAII-Style Mechanism}
+RAII is an acronym that stands for \textbf{resource acquisition is initialization}. 
+RAII is a C++ programming idiom that helps manage lifecycles of a resource to the lifetime of the object.
+
+It's a technique what allows programmers to acquire resources and release those resources in the correct order. \cite{Shah2}
+
+
+The implications of these means when creating a class, the \textbf{constructor} and \textbf{destructor} of an object manages the acquisitions and release of resources.
+This includes heap and dynamic memory.
+
+However, there are time when errors or exceptions will occur.
+For RAII, the errors should be thrown via constructor on acquisition of resources or thrown via destructor on release of resources.
+
+RAII helps to promote safer code.
+
+% ============= Lambdas =============
+\section{Lambdas}
+Lambdas are used a lot when creating threads, and it's a good refresher when studying concurrency topics.
+
+% ============= Mutex =============
+\section{Mutex (\underline{Mut}ual \underline{Ex}clusion)} \label{sec:mutex}
+
+\subsection{Definition}
+Mutex is a synchronization primitive that can be used to protect shared data from being simultaneously accessed by multiple threads.
+
+Note: unlocking mutexes should always occur inside a destructor.
+
+\subsection{Description}
+To understand mutexes, a section of code (via thread or process) contains \textbf{critical section} via shared resource, a lock must protect that data to prevent other threads or processes effecting the data.
+The critical section is read-modify-write (RMW) operations.
+A lock is a mechanism to help make sure atomic to complete its operation.
+Once it's complete, the lock will be released and let other resources access the new data.
+
+See \textbf{Figure \ref{fig:sequential-vs-atomic-execution}}.
+Without a mutex locking the atomic operations, the data can be in a partial state which is undesirable.
+If a lock isn't used, then another resource might use out-of-date data causing data discrepancy and, ultimately, an inaccuracy.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{sequential-vs-atomic-execution.png}
+    \caption{sequential vs atomic execution}
+    \label{fig:sequential-vs-atomic-execution}
+\end{figure}
+
+\subsection{Libraries}
+\underline{Libraries Required}: $<$mutex$>$
+
+\subsection{Important Functions}
+\subsubsection{Lock}
+\begin{lstlisting} [language = C++, caption = {lock Headers}]
+void lock();
+\end{lstlisting}
+
+Lock function \textbf{locks} the mutex.
+If the mutex is already locked, locking it again may cause a deadlock.
+
+Using the lock function is called \textbf{manually} locking a mutex. 
+There are other ways to lock/unlock a mutex that promotes safety.
+
+\subsubsection{Try Lock}
+\begin{lstlisting} [language = C++, caption = {try\_lock Headers}]
+void try_lock();
+\end{lstlisting}
+
+Try lock function returns if it's possible to lock a mutex.
+Try lock may spuriously fail, which it may give a "false" return value when it should be "true".
+
+\subsubsection{Unlock}
+\begin{lstlisting} [language = C++, caption = {unlock Headers}]
+void unlock();
+\end{lstlisting}
+
+Unlocks the mutex, but it must be locked before unlocking or it give an undefined behavior (program crashes).
+
+\subsection{Different type of Mutexes}
+Mutexes Types:
+\begin{itemize}
+    \item mutex 
+    \item timed\_mutex
+    \item recursive\_mutex
+    \item recursive\_timed\_mutex
+    \item shared\_mutex
+    \item shared\_timed\_mutex
+\end{itemize}
+
+\subsection{Mutexes at a Glance}
+See \textbf{Figure \ref{fig:types-of-mutexes}}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{types-of-mutexes.PNG}
+    \caption{types of mutexes}
+    \label{fig:types-of-mutexes}
+\end{figure}
+
+\subsubsection{Mutex}
+\begin{lstlisting} [language = C++, caption = {mutex example}]
+#include <mutex>
+#include <thread>
+
+std::mutex m;
+int num{};
+
+int increment() {
+    for(int i = 0; i <= 1000000; i++){
+        m.lock();
+        num++;
+        m.unlock();
+    }
+}
+
+int main(){
+    std::thread t(increment)
+}
+\end{lstlisting}
+
+\subsubsection{Timed\_Mutex}
+It's a standard mutex, however it sets a \textbf{time limit} in which it will wait until it acquires a lock.   
+
+In order to facilitate that, some functions are added:
+\begin{itemize}
+    \item try\_lock\_for(duration)
+\begin{lstlisting} [language = C++, caption = {try\_lock\_for Headers}]
+template< class Rep, class Period >
+bool try_lock_for( const std::chrono::duration<Rep, Period>& timeout_duration );
+\end{lstlisting}
+    \item try\_lock\_until(time\_point)
+\begin{lstlisting} [language = C++, caption = {try\_lock\_until Headers}]
+template< class Clock, class Duration >
+bool try_lock_until( const std::chrono::time_point<Clock, Duration>& timeout_time );
+\end{lstlisting}
+\end{itemize}
+
+\subsubsection{Recursive\_Mutex}
+Recursive mutex allows the same thread to lock the same mutex multiple times without causing a deadlock.
+
+\subsubsection{Recursive\_Timed\_Mutex}
+Just like timed\_mutex and recursive\_mutex, recursive\_timed\_mutex had both properties.
+Refer to timed\_mutex functions, since those functions are contained in recursive\_timed\_mutex class.
+
+\subsubsection{Shared\_Mutex (Reader-Writer Mutex)}
+Shared Mutexes are performance based mutexes that focus on reading.
+They are allowed to skip in front of the mutex queue if multiple mutexes require action from the operating system.
+
+Standard mutuxes require threads to wait inline, however shared mutexes don't have this requirement.
+
+Shared mutexes does not guarantee strict FIFO queueing or lock priority.
+
+\subsubsection{Shared\_Timed\_Mutex (Reader-Writer Mutex)}
+Refer to shared\_mutex and timed\_mutex.
+They have both properities.
+
+% ============= Lock Guard(s) =============
+\section{Lock Guard(s)}
+\subsection{Definition}
+Lock Guards are mutex wrappers that provides a convenient RAII-style mechanism for owning a \textbf{mutex} for the duration of a scoped block.
+In other words, it's an object to ``owns" a given mutex and controls its locking and unlocking actions in a program safe fashion.
+
+Additionally, the lock guard helps with unlocking.
+When the lock guard gets out of scope, it automatically unlocks the mutex.
+It's a protection mechanism for preventing deadlocks for example.
+The locking and unlocking is automatic.
+
+Lock guards also don't allow a nullptr to be assigned to it, therefore, they can help with checking for nulls.
+Lock guards can't be copied.
+
+Guard locks can be helpful when dealing with exception handling, since in will make the code more condense and allow the mutex to unlock when the lock guard in out of scope.
+If an exception occurs, the lock guard becomes out of scope, therefore releasing the mutex.
+
+\subsection{Libraries}
+$<$mutex$>$
+
+\subsection{Types of Lock Guards}
+\noindent Different types of lock guards:
+\begin{enumerate}
+    \item lock guard
+    \item scoped lock
+    \item unique lock 
+    \item shared lock 
+\end{enumerate}
+
+\subsubsection{lock guard}
+\begin{lstlisting} [language = C++, caption = {lock\_guard Headers}]
+template< class Mutex >
+class lock_guard;
+\end{lstlisting}
+
+\subsubsection{scoped lock}
+\begin{lstlisting} [language = C++, caption = {scoped\_guard Headers}]
+template< class... MutexTypes >
+class scoped_lock;
+\end{lstlisting}
+
+\subsubsection{unique lock}   
+\begin{lstlisting} [language = C++, caption = {unique\_guard Headers}]
+template< class Mutex >
+class unique_lock;
+\end{lstlisting}
+
+\subsubsection{shared lock}
+\begin{lstlisting} [language = C++, caption = {shared\_guard Headers}]
+template< class Mutex >
+class shared_lock;
+\end{lstlisting}
+
+% ============= Thread =============
+\section{Thread} \label{sec:thread}
+\subsection{Definition}
+A lightweight sub-task or flow of control that lives inside a process.
+
+
+In computer science, a thread of execution is the smallest sequence of programmed instructions that can be managed independently by a scheduler, which is typically a part of the operating system. \cite{wiki}
+
+A thread must join or detach before the destruction.
+
+\subsection{Libraries}
+
+\subsection{Important Functions}
+\subsubsection{Join}
+
+
+\subsubsection{Detach}
+
+% ============= JThread =============
+\section{JThread}
+\subsection{Definition}
+The jthread is a wrapper around a thread, which it implements the RAII (Resource Acquisition Is Initialization) pattern for managing thread lifecycle.
+The "j" stands for joinable, unlike the thread section, a jthread or \textbf{joinable} thread automatically triggers the .join() function when created.
+
+A modern replacement for std::thread that represents a single thread of execution. 
+Additionally, a jthread have an ability to interrupt using a stop token mechanisms. \cite{Gasparyan1}
+
+
+\subsection{Important Functions}
+
+\subsubsection{get\_stop\_source}
+\subsubsection{get\_stop\_token}
+\subsubsection{request\_stop}
+
+% ============= PThread =============
+\section{PThread}
+
+% ============= Async =============
+\section{Async}
+\underline{Definition}
+Async is a mechanism the function ``f'' asynchronously (potentially in a separate thread which may be part of a thread pool) and returns a std::future that will eventually hold the result of that function call.
+
+Good article on async \cite{Yapa}.
+
+\subsection{Launch Policy}
+Launch policies allow the programmer when to trigger the async operation(s).
+
+\subsubsection{launch::async}
+Launches a new thread to call your given \textbf{function} as if a thread object 
+
+\subsubsection{launch::deferred}
+Your given \textbf{function} is deferred until the shared state of the returned future is accessed with \underline{wait} or \underline{get} (member functions in a future).
+
+% ============= Future =============
+\section{Future}
+\subsection{Definition}
+A future is a class template that acts as a placeholder or a handle for a value (or exception) that will eventually be computed by an asynchronous operation.
+
+Calling future_name.get() multiple times will cause undefined behavior.
+Get() can be called only once per future.
+
+\subsection{Libraries Required}
+$<$future$>$
+
+% ============= Promise =============
+\section{Promise}
+\subsection{Definition}: 
+A promise is a mechanism to store a value or an exception that will be asynchronously retrieved by another thread.
+
+\subsection{Libraries Required}
+$<$future$>$
+
+% ============= Package Task =============
+\section{Package Task}
+\subsection{Definition}: class template that wraps any callable target (such as a function, lambda expression, or bind expression) so that its return value or thrown exception can be retrieved asynchronously via a std::future.
+
+\subsection{Libraries Required}
+$<$future$>$
+
+% ============= Atomics =============
+\section{Atomics}
+\subsection{Definition}
+A operations or types that guarantee indivisible execution and inter-thread synchronization without the use of explicit locks (like mutexes).
+
+Atomic operation is an operation that is guaranteed to execute as a single transaction. \cite{Pikus}
+Atomics satisfy atomicity property.
+
+\subsection{Libraries Required}
+ $<$atomic$>$
+
+% ============= Stop Token =============
+\section{Stop Token}
+\subsection{Definition}
+Stop token is a thread-safe, lightweight C++20 class that provides a read-only view of a shared stop-state to check whether an asynchronous operation or a std::jthread object to cease operating.
+
+\subsection{Libraries Required}
+$<$stop\_token$>$
+
+% ============= Condition Variables =============
+\section{Condition Variables}
+\subsection{Definition}
+A mechanism that allows one or more threads to be suspended (put to sleep) until another thread modifies a shared state and notifies them.
+
+Condition variables are used with mutexes (sections \ref{sec:mutex}).
+You almost always want to use condition variables with mutexes.
+
+\subsection{Libraries Required}
+$<$condition\_variable$>$
+
+% ============= Concurrency Patterns =============
+\section{Semaphores}
+\subsection{Definition}
+A lightweight synchronization primitive that limits concurrent access to a shared resource to a specified number of threads. 
+
+\subsection{Libraries}
+$<$semaphore$>$
+
+\subsection{Different Types of Semaphores}
+
+\subsubsection{Counting Semaphore}
+
+\subsubsection{Binary Semaphore}
+
+% ============= Latch =============
+\section{Latch}
+Think of a latch as a starting gate, once all the concurrency primitives are completed with there execution, then the latch will trigger something else.
+
+\subsection{Definition}
+A primitive that acts as a single-use downward counter to block threads until a set number of events finish.
+
+\subsection{Libraries}
+$<$latch$>$
+
+% ============= Barrier =============
+\section{Barrier}
+Think for a barrier as a pace car, they stop everyone as they arrive, but once everybody is caught up, unblock everyone, and atomicallly refresh the barrier to stop them on their next trip around the loop. \cite{O’Dwyer}
+
+\subsection{Definition}
+A barrier is a resettable latch.
+
+\subsection{Libraries}
+$<$barrier$>$
+
+% ============= Concurrency Patterns =============
+\section{Concurrency Patterns}
+\subsection{Double-Checked Locking Pattern}
+
+\subsection{Blue/Green Pattern (write side)}
+
+% ============= Bibliography =============
+\begin{thebibliography}{}
+
+\bibitem{Shah1}
+Mike Shah. (2021, November 10). The what and the why of concurrency |  Introduction to Concurrency in Cpp [Video]. YouTube. \url{https://www.youtube.com/watch?v=Fn0xBsmact4}
+
+\bibitem{Shah2}
+Mike Shah. (2022, March 31). Classes part 9 - Resource Acquisition is Initialization (RAII) Ep. 45 [Video]. YouTube. \url{https://www.youtube.com/watch?v=T3etG2THif8}
+
+\bibitem{O’Dwyer}
+CppCon. (2020, October 6). Back to basics: concurrency - Arthur O’Dwyer - CPPCon 2020 [Video]. YouTube. https://www.youtube.com/watch?v=F6Ipn7gCOsY
+
+\bibitem{Pikus}
+CppCon. (2017, October 10). CppCon 2017: Fedor Pikus “C++ atomics, from basic to advanced.  What do they really do?” [Video]. YouTube. \url{https://www.youtube.com/watch?v=ZQFzMfHIxng}
+
+\bibitem{Gasparyan1}
+https://medium.com/@vgasparyan1995/a-new-thread-in-c-20-jthread-ebd121ae8906
+
+\bibitem{Gasparyan2}
+https://medium.com/@vgasparyan1995/let-me-detach-those-threads-for-you-2de014b26394
+
+\bibitem{wiki}
+Wikipedia contributors. (2026, December 11). Thread (computing). Wikipedia. \url{https://en.wikipedia.org/wiki/Thread_%28computing%29}
+
+\bibitem{Yapa}
+https://medium.com/@tharindulakmalyapa/std-async-a-friendly-guide-to-modern-c-asynchronous-programming-85486d21cf16
+
+\end{thebibliography}
+
+\end{document}
